@@ -1,7 +1,8 @@
 {
 	"name": "mmm-aqi",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"description": "MagicMirror² module to get real-time Air Quality Index (AQI).",
+	"type": "commonjs",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/ryck/MMM-AQI"
@@ -16,11 +17,31 @@
 	],
 	"author": "Ricardo González",
 	"contributors": [
-		"https://github.com/ryck/MMM-AQI/graphs/contributors"
+		{
+			"name": "Kristjan ESPERANTO",
+			"url": "https://github.com/KristjanESPERANTO"
+		},
+		{
+			"name": "David Dearden",
+			"url": "https://github.com/glitch452"
+		},
+		{
+			"name": "TiffanyL",
+			"url": "https://github.com/tlevison"
+		}
 	],
 	"license": "MIT",
 	"bugs": {
 		"url": "https://github.com/ryck/MMM-AQI/issues"
 	},
-	"homepage": "https://github.com/ryck/MMM-AQI#readme"
+	"homepage": "https://github.com/ryck/MMM-AQI#readme",
+	"scripts": {
+		"lint": "eslint",
+		"lint:fix": "eslint --fix"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"eslint": "^10.17.0",
+		"globals": "^17.15.0"
+	}
 }

@@ -5,6 +5,10 @@
 	"NO_DATA_AVAILABLE": "Aucune donnée AQI disponible",
 	"CONNECTION_ERROR": "Impossible de se connecter au service AQI",
 	"API_ERROR": "Erreur du service AQI",
+	"ERROR_TIMEOUT": "Délai d'attente dépassé pour le service AQI",
+	"ERROR_UNAUTHORIZED": "Jeton d'API invalide",
+	"ERROR_NOT_FOUND": "Ville ou station introuvable",
+	"ERROR_RATE_LIMIT": "Limite de requêtes de l'API dépassée",
 
 	"CONFIG_ERROR_NO_TOKEN": "Configure ton jeton API dans les paramètres du module",
 	"CONFIG_ERROR_NO_CITY": "Indique une ville dans la configuration du module",

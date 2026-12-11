@@ -6,6 +6,7 @@
 
 const NodeHelper = require("node_helper");
 const Log = require("logger");
+const { version } = require("./package.json");
 
 module.exports = NodeHelper.create({
 	start() {
@@ -16,10 +17,15 @@ module.exports = NodeHelper.create({
 	 * Fetch AQI data from API with improved error handling
 	 * @param {string} url - API endpoint URL
 	 * @param {string} identifier - Module identifier for proper routing
+	 * @param {boolean} debug - Log request details
 	 */
-	async getAQIData(url, identifier) {
+	async getAQIData(url, identifier, debug) {
 		try {
-			Log.info(`MMM-AQI fetching data for ${identifier}: ${url}`);
+			if (debug) {
+				Log.info(
+					`MMM-AQI fetching data for ${identifier}: ${url.replace(/token=[^&]+/, "token=***")}`,
+				);
+			}
 
 			const controller = new AbortController();
 			const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
@@ -27,7 +33,7 @@ module.exports = NodeHelper.create({
 			const response = await fetch(url, {
 				signal: controller.signal,
 				headers: {
-					"User-Agent": "MagicMirror-MMM-AQI/1.3.0",
+					"User-Agent": `MagicMirror-MMM-AQI/${version}`,
 					Accept: "application/json",
 				},
 			});
@@ -40,6 +46,19 @@ module.exports = NodeHelper.create({
 
 			const data = await response.json();
 
+			// Pass API errors (e.g. "Unknown station", "Invalid key") through to the user
+			if (data?.status === "error") {
+				Log.warn("MMM-AQI API returned error:", data.data || data.message);
+				this.sendSocketNotification("AQI_ERROR", {
+					identifier,
+					error: {
+						type: "API_ERROR",
+						message: String(data.data || data.message || "API error"),
+					},
+				});
+				return;
+			}
+
 			// Validate API response structure
 			if (!this.validateAPIResponse(data)) {
 				throw new Error("Invalid API response format");
@@ -51,11 +70,17 @@ module.exports = NodeHelper.create({
 				data,
 			});
 		} catch (error) {
-			Log.error(`MMM-AQI fetch error for ${identifier}:`, error.message);
+			// undici hides the real reason (ENETUNREACH, ETIMEDOUT, CERT_*, ...) in error.cause
+			const cause = error.cause?.code || error.cause?.message;
+			Log.error(
+				`MMM-AQI fetch error for ${identifier}:`,
+				error.message,
+				error.cause ?? "",
+			);
 
 			// Categorize error types for better user feedback
 			let errorType = "NETWORK_ERROR";
-			let errorMessage = error.message;
+			let errorMessage = cause ? `${error.message} (${cause})` : error.message;
 
 			if (error.name === "AbortError") {
 				errorType = "TIMEOUT";
@@ -69,9 +94,6 @@ module.exports = NodeHelper.create({
 			} else if (error.message.includes("HTTP 429")) {
 				errorType = "RATE_LIMIT";
 				errorMessage = "API rate limit exceeded";
-			} else if (!navigator.onLine) {
-				errorType = "OFFLINE";
-				errorMessage = "No internet connection";
 			}
 
 			this.sendSocketNotification("AQI_ERROR", {
@@ -92,12 +114,6 @@ module.exports = NodeHelper.create({
 	 */
 	validateAPIResponse(data) {
 		if (!data || typeof data !== "object") {
-			return false;
-		}
-
-		// Check for error response
-		if (data.status === "error") {
-			Log.warn("MMM-AQI API returned error:", data.data || data.message);
 			return false;
 		}
 
@@ -122,7 +138,7 @@ module.exports = NodeHelper.create({
 					Log.error("MMM-AQI: Missing required parameters");
 					return;
 				}
-				this.getAQIData(payload.url, payload.identifier);
+				this.getAQIData(payload.url, payload.identifier, payload.debug);
 				break;
 
 			default:
