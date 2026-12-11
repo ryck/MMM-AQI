@@ -5,6 +5,10 @@
 	"NO_DATA_AVAILABLE": "Keine AQI-Daten verfügbar",
 	"CONNECTION_ERROR": "Verbindung zum AQI-Dienst fehlgeschlagen",
 	"API_ERROR": "Fehler beim AQI-Dienst",
+	"ERROR_TIMEOUT": "Zeitüberschreitung bei der Anfrage an den AQI-Dienst",
+	"ERROR_UNAUTHORIZED": "Ungültiger API-Token",
+	"ERROR_NOT_FOUND": "Stadt oder Station nicht gefunden",
+	"ERROR_RATE_LIMIT": "API-Anfragelimit überschritten",
 
 	"CONFIG_ERROR_NO_TOKEN": "Bitte konfiguriere deinen API-Token in den Moduleinstellungen",
 	"CONFIG_ERROR_NO_CITY": "Bitte gib in der Modulkonfiguration eine Stadt an",

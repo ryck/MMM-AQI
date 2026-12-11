@@ -57,8 +57,13 @@
 ```bash
 cd ~/MagicMirror/modules
 git clone https://github.com/ryck/MMM-AQI
-cd MMM-AQI
-npm install
+```
+
+## Update
+
+```bash
+cd ~/MagicMirror/modules/MMM-AQI
+git pull
 ```
 
 ## Config
@@ -69,7 +74,7 @@ The entry in `config.js` can include the following options:
 | -------------------------- | ----------- |
 | `token`                    | **Required.** Your private API token ([see aqicn.org/data-platform/token/](https://aqicn.org/data-platform/token/))<br>**Type:** `string` |
 | `city`                     | **Required.** Name of the city (e.g., `Beijing`), station id (e.g., `A7397`), or `here` to let WAQI infer your city via geolocation.<br>**Type:** `string`<br>**Default:** `here` |
-| `iaqi`                     | Show individual AQI rows for pollutants (PM2.5, PM10, NO₂, CO, SO₂, O₃).<br>**Type:** `boolean`<br>**Default:** `true` |
+| `iaqi`                     | Show individual AQI rows for pollutants (PM2.5, PM10, NO₂, CO, SO₂, O₃). Values are per-pollutant AQI sub-indices (US EPA scale) as returned by WAQI, not concentrations.<br>**Type:** `boolean`<br>**Default:** `true` |
 | `weather`                  | Include temperature, humidity, pressure, and wind rows (when provided by WAQI).<br>**Type:** `boolean`<br>**Default:** `false` |
 | `units`                    | Unit system for weather rows.<br>**Type:** `string`<br>**Possible values:** `metric`, `imperial`<br>**Default:** `metric` |
 | `maxEntries`               | Maximum IAQI rows to render (useful if the API returns many pollutants).<br>**Type:** `integer`<br>**Default:** `10` |
@@ -112,6 +117,12 @@ To find your id, just enter this URL in your browser:
 [https://api.waqi.info/search/?token=TOKEN&keyword=CITY](https://api.waqi.info/search/?token=TOKEN&keyword=CITY)
 
 **Note:** You need to replace _TOKEN_ and _CITY_ for your token (the same one you are using in the module works) and the city you are looking for, repectively.
+
+## Troubleshooting
+
+- **`Unable to connect to AQI service (fetch failed (…))`**: the request is made from the MagicMirror server (Node.js), not the browser, so a URL that opens fine in a browser can still fail there. The code in brackets (e.g. `ENETUNREACH`, `ETIMEDOUT`, `UND_ERR_CONNECT_TIMEOUT`, `CERT_…`) tells you why; a common cause on Raspberry Pis is a broken IPv6 route, as `api.waqi.info` resolves to both IPv4 and IPv6. Check with `curl -4 …` vs `curl -6 …`.
+- **`AQI service error: Unknown station`**: the station id format changed; use `A1234` instead of `@1234`.
+- **`AQI service error: Invalid key`**: check your `token`.
 
 ## Thanks To...
 

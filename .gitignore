@@ -58,3 +58,6 @@ typings/
 .env
 
 .AppleDouble/
+
+# macOS
+.DS_Store
