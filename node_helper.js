@@ -20,6 +20,24 @@ module.exports = NodeHelper.create({
 	 * @param {boolean} debug - Log request details
 	 */
 	async getAQIData(url, identifier, debug) {
+		// MagicMirror² resolves `${SECRET_*}` in config.js and `**SECRET_*` in socket payloads
+		// before they reach us; one left over means the environment variable is missing
+		// (or MagicMirror² is older than 2.35.0, or cors is "allowAll")
+		const unresolvedSecret = decodeURIComponent(url).match(
+			/\$\{(SECRET_[^}]+)\}|\*\*(SECRET_[^*]+)\*\*/,
+		);
+		if (unresolvedSecret) {
+			const secretName = unresolvedSecret[1] ?? unresolvedSecret[2];
+			Log.error(
+				`MMM-AQI: ${secretName} is not set. Add it to config/config.env (requires MagicMirror² 2.35.0+ and cors other than "allowAll").`,
+			);
+			this.sendSocketNotification("AQI_ERROR", {
+				identifier,
+				error: { type: "SECRET_NOT_SET", message: secretName },
+			});
+			return;
+		}
+
 		try {
 			if (debug) {
 				Log.info(

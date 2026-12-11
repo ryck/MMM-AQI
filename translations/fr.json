@@ -9,6 +9,7 @@
 	"ERROR_UNAUTHORIZED": "Jeton d'API invalide",
 	"ERROR_NOT_FOUND": "Ville ou station introuvable",
 	"ERROR_RATE_LIMIT": "Limite de requêtes de l'API dépassée",
+	"ERROR_SECRET_NOT_SET": "{SECRET} n'est pas défini. Ajoutez-le à config/config.env",
 
 	"CONFIG_ERROR_NO_TOKEN": "Configure ton jeton API dans les paramètres du module",
 	"CONFIG_ERROR_NO_CITY": "Indique une ville dans la configuration du module",

@@ -435,7 +435,9 @@ Module.register("MMM-AQI", {
 			RATE_LIMIT: "ERROR_RATE_LIMIT",
 		};
 		let message;
-		if (error?.type === "API_ERROR") {
+		if (error?.type === "SECRET_NOT_SET") {
+			message = this.translate("ERROR_SECRET_NOT_SET", { SECRET: error.message });
+		} else if (error?.type === "API_ERROR") {
 			message = `${this.translate("API_ERROR")}: ${error.message}`;
 		} else if (errorKeys[error?.type]) {
 			message = this.translate(errorKeys[error.type]);
