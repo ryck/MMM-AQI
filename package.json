@@ -1,6 +1,6 @@
 {
 	"name": "mmm-aqi",
-	"version": "2.0.1",
+	"version": "2.1.0",
 	"description": "MagicMirror² module to get real-time Air Quality Index (AQI).",
 	"type": "commonjs",
 	"repository": {

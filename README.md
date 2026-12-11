@@ -72,7 +72,7 @@ The entry in `config.js` can include the following options:
 
 | Option                     | Description |
 | -------------------------- | ----------- |
-| `token`                    | **Required.** Your private API token ([see aqicn.org/data-platform/token/](https://aqicn.org/data-platform/token/))<br>**Type:** `string` |
+| `token`                    | **Required.** Your private API token ([see aqicn.org/data-platform/token/](https://aqicn.org/data-platform/token/)). Can be kept out of `config.js`, see [Keep your token secret](#keep-your-token-secret).<br>**Type:** `string` |
 | `city`                     | **Required.** Name of the city (e.g., `Beijing`), station id (e.g., `A7397`), or `here` to let WAQI infer your city via geolocation.<br>**Type:** `string`<br>**Default:** `here` |
 | `iaqi`                     | Show individual AQI rows for pollutants (PM2.5, PM10, NO₂, CO, SO₂, O₃). Values are per-pollutant AQI sub-indices (US EPA scale) as returned by WAQI, not concentrations.<br>**Type:** `boolean`<br>**Default:** `true` |
 | `weather`                  | Include temperature, humidity, pressure, and wind rows (when provided by WAQI).<br>**Type:** `boolean`<br>**Default:** `false` |
@@ -108,6 +108,24 @@ Here is an example of an entry in `config.js`
 		}
 	},
 ```
+
+## Keep your token secret
+
+MagicMirror² sends `config.js` to the browser, so a token written there can be read by anyone who can open the mirror page. With MagicMirror² **2.35.0 or newer** you can keep it on the server instead:
+
+1. Put the token in `~/MagicMirror/config/config.env` (the variable name must start with `SECRET_`):
+
+   ```bash
+   SECRET_WAQI_TOKEN=your_token_here
+   ```
+
+2. Reference it in `config.js`:
+
+   ```js
+   token: "${SECRET_WAQI_TOKEN}",
+   ```
+
+The browser only sees `**SECRET_WAQI_TOKEN**`; MagicMirror² swaps in the real value on the server before the module calls the API. This does not work with `cors: "allowAll"`. If the variable is missing, the module shows `SECRET_WAQI_TOKEN is not set` instead of calling the API.
 
 ## Find your city
 

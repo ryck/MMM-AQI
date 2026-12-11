@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.1.0] - 2026-12-11
+
+### Added
+
+- Support for MagicMirror² secrets: set `token: "${SECRET_WAQI_TOKEN}"` and keep the token in `config/config.env`, so it is never sent to the browser (MagicMirror² 2.35.0+). See [Keep your token secret](README.md#keep-your-token-secret).
+- A clear `SECRET_… is not set` error (translated) when the secret variable is missing, instead of WAQI's `Invalid key`.
+
 ## [2.0.1] - 2026-12-11
 
 ### Fixed
@@ -32,5 +39,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Major rewrite: individual pollutant rows (`iaqi`), optional weather rows (`weather`, `units`), `maxEntries`, `showLastUpdate`, configuration validation, and German, Spanish and French translations.
 
+[2.1.0]: https://github.com/ryck/MMM-AQI/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/ryck/MMM-AQI/compare/1690680...v2.0.1
 [2.0.0]: https://github.com/ryck/MMM-AQI/commit/1690680

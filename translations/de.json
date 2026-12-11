@@ -9,6 +9,7 @@
 	"ERROR_UNAUTHORIZED": "Ungültiger API-Token",
 	"ERROR_NOT_FOUND": "Stadt oder Station nicht gefunden",
 	"ERROR_RATE_LIMIT": "API-Anfragelimit überschritten",
+	"ERROR_SECRET_NOT_SET": "{SECRET} ist nicht gesetzt. Bitte in config/config.env eintragen",
 
 	"CONFIG_ERROR_NO_TOKEN": "Bitte konfiguriere deinen API-Token in den Moduleinstellungen",
 	"CONFIG_ERROR_NO_CITY": "Bitte gib in der Modulkonfiguration eine Stadt an",
