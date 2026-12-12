@@ -143,10 +143,10 @@ Module.register("MMM-AQI", {
 		if (aqi === "" || aqi === null || !Number.isFinite(value)) {
 			return null;
 		}
+		// Compare upper bounds only, so decimals between bands (e.g. 50.5) land in the next band
 		return (
-			this.aqiLevels.find(
-				(level) => value >= level.min && value <= level.max,
-			) || this.aqiLevels[this.aqiLevels.length - 1]
+			this.aqiLevels.find((level) => value <= level.max) ||
+			this.aqiLevels[this.aqiLevels.length - 1]
 		);
 	},
 
@@ -159,10 +159,29 @@ Module.register("MMM-AQI", {
 	 * @returns {string} Localized date and time
 	 */
 	formatTimestamp() {
-		return new Date().toLocaleString(config.locale ?? config.language, {
+		return new Date().toLocaleString(this.getLocale(), {
 			dateStyle: "long",
 			timeStyle: "short",
 		});
+	},
+
+	/**
+	 * MagicMirror² leaves `locale` free-form: skip empty or invalid values (e.g. "", "en_GB")
+	 * instead of letting Intl throw a RangeError
+	 * @returns {string|undefined} A locale Intl accepts, or undefined for the system default
+	 */
+	getLocale() {
+		for (const candidate of [config.locale, config.language]) {
+			const locale = String(candidate ?? "").replace(/_/g, "-");
+			try {
+				if (locale && Intl.DateTimeFormat.supportedLocalesOf(locale).length) {
+					return locale;
+				}
+			} catch {
+				// invalid tag, try the next candidate
+			}
+		}
+		return undefined;
 	},
 
 	getTranslations() {

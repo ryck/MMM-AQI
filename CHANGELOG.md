@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.1.1] - 2026-12-11
+
+### Fixed
+
+- Decimal pollutant sub-indices between bands (e.g. `50.5`, `100.5`) were coloured "hazardous"; they now get the next band's colour.
+- A stray `%` in the request URL (e.g. a mistyped secret) could throw outside the error handling and crash MagicMirror².
+- An empty or POSIX-style `locale` (e.g. `""`, `"en_GB"`) made the timestamp throw; it now falls back to `language`.
+
 ## [2.1.0] - 2026-12-11
 
 ### Added
@@ -39,6 +47,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Major rewrite: individual pollutant rows (`iaqi`), optional weather rows (`weather`, `units`), `maxEntries`, `showLastUpdate`, configuration validation, and German, Spanish and French translations.
 
+[2.1.1]: https://github.com/ryck/MMM-AQI/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/ryck/MMM-AQI/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/ryck/MMM-AQI/compare/1690680...v2.0.1
 [2.0.0]: https://github.com/ryck/MMM-AQI/commit/1690680
